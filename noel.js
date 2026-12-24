@@ -179,23 +179,12 @@ function startCard() {
   requestAnimationFrame(animate);
 }
 
-async function tryOpeningCard(fromClick = false) {
-  openCard.disabled = true;
+openCard.hidden = false;
 
-  try {
-    await player.play();
-  } catch (error) {
-    if (!fromClick && error.name === "NotAllowedError") {
-      openCard.hidden = false;
-      openCard.disabled = false;
-      return;
-    }
-
-    status.textContent = "音乐暂时无法播放。你可以按播放键重试。";
-  }
-
+openCard.addEventListener("click", () => {
   startCard();
-}
 
-openCard.addEventListener("click", () => tryOpeningCard(true));
-tryOpeningCard();
+  player.play().catch(() => {
+    status.textContent = "音乐暂时无法播放，请按播放器上的播放键重试。";
+  });
+});
