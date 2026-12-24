@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Christmas Card</title>
+  <script src="noel.js" defer></script>
+  <style>
+    body {
+      margin: 0;
+      background: #100b18;
+      color: #f5e3ef;
+      font-family: system-ui, sans-serif;
+    }
+
+    #card {
+      position: fixed;
+      inset: 50% 0 auto;
+      transform: translateY(-50%);
+      text-align: center;
+    }
+
+    #tree {
+      display: block;
+      width: min(82vw, 48vh, 360px);
+      height: auto;
+      margin: 0 auto;
+    }
+
+    #greeting {
+      margin: 12px 0 0;
+      padding: 0 16px;
+      color: #ffc1da;
+      font-size: clamp(24px, 6vw, 60px);
+      animation: glow 1.6s ease-in-out infinite alternate;
+    }
+
+    #code {
+      position: fixed;
+      bottom: 4vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(85%, 440px);
+      margin: 0;
+      white-space: pre-wrap;
+      color: #c9acc7;
+    }
+
+    @keyframes glow {
+      from { opacity: 0.6; text-shadow: 0 0 8px #ff69b4; }
+      to   { opacity: 1; text-shadow: 0 0 24px #ff69b4; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #greeting { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <main id="card">
+    <canvas id="tree" width="720" height="720" aria-label="粉色粒子圣诞树"></canvas>
+    <h1 id="greeting" hidden></h1>
+  </main>
+  <pre id="code" hidden></pre>
+</body>
+</html>
